@@ -18,8 +18,9 @@ day_noun = "day"
 bundle = "data/curated/demo.json"
 analytics_dir = "data/curated"
 model_cache = "hf-cache"
-# MEDUSA reads radiographs as grayscale.
+# MEDUSA reads radiographs as grayscale, resized to 224 x 224 before the processor.
 grayscale_images = true
+image_size = 224
 
 # Outcomes in model output order (Death = 0, Home = 1, as in MEDUSA).
 # Charts and metrics follow risk_class.

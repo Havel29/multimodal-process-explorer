@@ -60,3 +60,17 @@ def test_the_saved_configuration_keeps_the_adapter(tmp_path):
 
     assert f'adapter = "{EXAMPLE}"' in saved
     assert saved.count("adapter =") == 1  # built-in models write no adapter key
+
+
+def test_image_size_resizes_before_the_processor_and_is_saved(tmp_path):
+    from PIL import Image
+
+    picture = tmp_path / "xray.png"
+    Image.new("L", (640, 480), 128).save(picture)
+    mapping = {"data": {"grayscale_images": True, "image_size": 224}, "outcome": OUTCOMES,
+               "models": [{"kind": "image", "checkpoint": str(tmp_path / "x.pth")}]}
+    config = config_from_mapping(mapping)
+    image = next(iter(build_models(config, "cpu").values())).load_image(picture)
+
+    assert image.size == (224, 224) and image.mode == "RGB"
+    assert "image_size = 224" in dump_config(config)

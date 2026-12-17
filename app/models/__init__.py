@@ -51,7 +51,7 @@ def build_models(config: DemoConfig, device_preference: str = "auto") -> dict[st
     return {
         spec.id: adapter_class(spec)(
             spec, len(config.outcome_classes), config.model_cache, local_only, config.grayscale_images,
-            device_preference=device_preference,
+            image_size=config.image_size, device_preference=device_preference,
         )
         for spec in config.models
     }

@@ -54,12 +54,14 @@ class Classifier:
     """A classifier loaded from its checkpoint on first use."""
 
     def __init__(self, spec: ModelSpec, num_classes: int, model_cache: Path, local_files_only: bool = False,
-                 grayscale_images: bool = False, device_preference: str = "auto"):
+                 grayscale_images: bool = False, image_size: int | None = None,
+                 device_preference: str = "auto"):
         self.spec = spec
         self.num_classes = num_classes
         self.model_cache = model_cache
         self.local_files_only = local_files_only
         self.grayscale_images = grayscale_images
+        self.image_size = image_size
         self.device_preference = device_preference
         self._lock = Lock()
         self._model = None
@@ -127,11 +129,19 @@ class Classifier:
         raise NotImplementedError
 
     def load_image(self, path: Path):
-        """Three-channel image; grayscale first when the dataset is grayscale."""
+        """Three-channel image; grayscale first when the dataset is grayscale.
+
+        With image_size set, the image is resized to that square size before the
+        processor sees it, as MEDUSA prepared its radiographs.
+        """
         from PIL import Image
 
         image = Image.open(path)
-        return (image.convert("L") if self.grayscale_images else image).convert("RGB")
+        if self.grayscale_images:
+            image = image.convert("L")
+        if self.image_size:
+            image = image.resize((self.image_size, self.image_size))
+        return image.convert("RGB")
 
     def _probabilities(self, logits) -> list[float]:
         return [float(value) for value in self.torch.softmax(logits, dim=-1)[0].detach().cpu()]

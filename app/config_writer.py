@@ -38,7 +38,7 @@ def dump_config(config: DemoConfig, header: str = "") -> str:
         "stage_noun": config.stage_noun, "day_noun": config.day_noun,
     })
     # model_cache is left out: it often comes from HF_HOME, which belongs to the machine, not the dataset
-    lines += [""] + _table("data", {"grayscale_images": config.grayscale_images})
+    lines += [""] + _table("data", {"grayscale_images": config.grayscale_images, "image_size": config.image_size})
 
     lines += ["", "# Outcome classes in the order of the models' outputs"]
     lines += _table("outcome", {"risk_class": config.risk_class})

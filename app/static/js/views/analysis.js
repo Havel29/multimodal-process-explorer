@@ -91,7 +91,8 @@ function scopeNote(result) {
   if (result.scope === "history") {
     return `<p class="note">Whole history: the text was explained in ${plural(result.windows, "part")} of up to 512 tokens,
       each for the class the model predicted, and the scores were mapped back to events. ${outside
-        ? `${plural(outside, "event")} marked "out of context" also get scores here, but the model itself never reads them.`
+        ? `${plural(outside, "event")} marked "out of context" also get scores here, but the model itself never reads them:
+          the earlier parts are hypothetical contexts, so their scores do not explain the actual prediction.`
         : "Every event fits in the model's context."} Scores are normalised within each part.</p>`;
   }
   return outside ? `<p class="note">${plural(outside, "event")} fell outside the 512-token context the model reads (it keeps the

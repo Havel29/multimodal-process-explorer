@@ -117,6 +117,7 @@ class DemoConfig:
     analytics_dir: Path
     model_cache: Path
     grayscale_images: bool
+    image_size: int | None  # resize images to this square size first, as MEDUSA did
     risk_class: str
     outcome_classes: tuple[OutcomeClass, ...]
     models: tuple[ModelSpec, ...]
@@ -301,6 +302,7 @@ def config_from_mapping(raw: dict) -> DemoConfig:
         analytics_dir=_path(data.get("analytics_dir") or Path(bundle).parent),
         model_cache=_path(os.getenv("HF_HOME") or data.get("model_cache", "hf-cache")),
         grayscale_images=data.get("grayscale_images", False),
+        image_size=data.get("image_size"),
         risk_class=outcome.get("risk_class", ""),
         outcome_classes=tuple(OutcomeClass(**entry) for entry in outcome.get("classes", [])),
         models=tuple(models),
